@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO-DO LIST</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="app">
+        <header>
+            <h1>To‑Do List</h1>
+            <p class="subtitle">Añade, edita y marca tareas. Guardado en localStorage.</p>
+        </header>
+
+        <form id="todo-form" class="todo-form" autocomplete="off">
+            <input id="todo-input" name="todo" type="text" placeholder="Nueva tarea..." required maxlength="200">
+            <button type="submit" id="add-btn">Añadir</button>
+        </form>
+
+        <section class="todos">
+            <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+        </section>
+
+        <footer class="footer">
+            <div class="counts"><span id="remaining-count">0</span> tareas</div>
+            <div class="actions">
+                <button id="clear-completed" class="secondary">Borrar completadas</button>
+                <button id="clear-all" class="danger">Borrar todo</button>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

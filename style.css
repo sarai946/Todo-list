@@ -1,0 +1,261 @@
+/* Reset */
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Poppins', sans-serif;
+}
+
+/* Paleta elegante */
+:root{
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --accent: #4b5dff;
+    --accent-dark: #3c4ad9;
+    --text: #1e1f24;
+    --muted: #8a8fa3;
+    --border: #e6e8ef;
+    --danger: #d9534f;
+
+/* --- Mockup-style override: dark UI with magenta/purple cards like the provided image --- */
+body{
+    background: linear-gradient(180deg,#120013,#2b002f); /* dark purple gradient */
+}
+
+.app{
+    background: transparent;
+    box-shadow: none;
+}
+
+header{ text-align:center; margin-bottom:14px; }
+header h1{ color:#ffffff; font-size:1.6rem; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+
+.todo-form{ justify-content:center; gap:10px; margin-bottom:18px; }
+.todo-form input{ width:320px; background:#ffffff; color:#222; border-radius:14px; padding:10px 14px; border: none; box-shadow: 0 2px 0 rgba(255,255,255,0.06) inset; }
+.todo-form button{ background:#dddddd; color:#111; border-radius:10px; padding:8px 12px; font-weight:600; border: none; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+
+/* Card style: vibrant magenta/purple pills */
+.todo-list{ display:flex; flex-direction:column; gap:10px; align-items:center; }
+.todo-item{ width:90%; max-width:420px; background: linear-gradient(90deg,#d24cff,#c24bff); color:#fff; border-radius:12px; padding:12px 14px; display:flex; align-items:center; gap:12px; box-shadow: 0 6px 18px rgba(194,75,255,0.12); border: 2px solid rgba(0,0,0,0.08); }
+.todo-item .todo-text{ color:#ffffff; font-weight:600; }
+.todo-item .btn.delete{ margin-left:auto; background:transparent; color:#fff; font-weight:700; border-radius:8px; padding:4px 8px; }
+.todo-item .btn.delete:hover{ background: rgba(255,255,255,0.08); }
+
+/* Checkbox as seen in image: blue filled box with white tick */
+.todo-checkbox{ width:18px; height:18px; border-radius:6px; border:2px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); }
+.todo-checkbox:checked{ background: linear-gradient(180deg,#5fb0ff,#2f9bff); border-color: rgba(0,0,0,0.2); position:relative; }
+.todo-checkbox:checked::after{ content:''; position:absolute; left:5px; top:1px; width:6px; height:10px; border:2px solid #fff; border-left:none; border-top:none; transform:rotate(40deg); }
+
+/* Empty state hidden when cards present */
+.todo-list .empty{ display:none; }
+
+/* Make footer small and centered */
+.footer{ width:90%; max-width:420px; margin:12px auto 0; color:#d3d3d3; display:flex; justify-content:space-between; align-items:center; }
+
+@media (max-width:480px){ .todo-form input{ width:220px; } .todo-item{ width:100%; } }
+}
+
+/* Fondo limpio */
+body{
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+}
+
+/* Tarjeta central */
+.app{
+    width: 100%;
+    max-width: 550px;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    animation: fadeIn .4s ease;
+}
+
+/* Header */
+header h1{
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.subtitle{
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+}
+
+/* Input + botón */
+.todo-form{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.todo-form input{
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    transition: border .15s;
+}
+
+.todo-form input:focus{
+    border-color: var(--accent);
+    outline: none;
+}
+
+.todo-form button{
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, transform .12s;
+}
+
+.todo-form button:hover{
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+}
+
+/* Lista */
+.todo-list{
+    list-style: none;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.todo-item{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: transform .12s, background .15s;
+}
+
+.todo-item:hover{
+    transform: translateY(-2px);
+    background: #fafbff;
+}
+
+/* Checkbox elegante */
+.todo-checkbox{
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    transition: all .15s;
+}
+
+.todo-checkbox:checked{
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.todo-checkbox:checked::after{
+    content: '';
+    position: absolute;
+    left: 5px; top: 1px;
+    width: 6px;
+    height: 12px;
+    border: 2px solid #fff;
+    border-left: none;
+    border-top: none;
+    transform: rotate(40deg);
+}
+
+/* Texto */
+.todo-text{
+    flex: 1;
+    font-size: 1rem;
+}
+
+.completed .todo-text{
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+/* Botones edición / eliminar */
+.btn{
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 6px;
+    border-radius: 6px;
+    transition: background .15s;
+}
+
+.btn.edit{
+    color: var(--accent);
+}
+
+.btn.delete{
+    color: var(--danger);
+}
+
+.btn:hover{
+    background: rgba(0,0,0,0.05);
+}
+
+/* Footer */
+.footer{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.actions button{
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    transition: all .15s;
+}
+
+.actions button:hover{
+    background: #f4f4ff;
+    border-color: var(--accent);
+}
+
+.actions .danger{
+    color: var(--danger);
+    border-color: #e8b2af;
+}
+
+.actions .danger:hover{
+    background: #ffeceb;
+}
+
+/* Animación */
+@keyframes fadeIn{
+    from{ opacity:0; transform:scale(.97); }
+    to{ opacity:1; transform:scale(1); }
+}
+
+/* Responsive */
+@media(max-width:460px){
+    .app{ padding: 20px; }
+}
